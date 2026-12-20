@@ -24,6 +24,7 @@ jobs:
           if ls *.zip >/dev/null 2>&1; then for z in *.zip; do unzip -oq "$z" -d site; done; fi
           [ -f index.html ] && cp index.html site/ || true
           [ -d img ] && cp -r img site/ || true
+          [ -d public ] && cp -r public/. site/ || true
           touch site/.nojekyll
           [ -f CNAME ] && cp CNAME site/ || true
           ls -R site | head -50
